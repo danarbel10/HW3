@@ -75,8 +75,12 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int len = Math.max(this.getDegree(), polynomial.getDegree()) + 1;
+		double[] ansArr = new double[len];
+		for(int i = 0 ; i < len ; i++){
+			ansArr[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(ansArr);
 	}
 
 	/*
@@ -85,16 +89,23 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] ansArr = this.coefficients.clone();
+		int len = this.getDegree();
+		for (int i = 0 ; i <= len ; i++){
+			ansArr[i] = ansArr[i] * a;
+		}
+		return new Polynomial(ansArr);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double ans = 0.0;
+		for (int i = 0 ; i < this.coefficients.length ; i++){
+			ans += this.coefficients[i] * Math.pow(x, i);
+		}
+		return ans;
 	}
 
 	/*
@@ -105,8 +116,16 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.getDegree() == 0){
+			return new Polynomial();
+		}
+
+		double[] newCoef = this.coefficients.clone();
+		for(int i = 0 ; i < newCoef.length - 1 ; i++){
+			newCoef[i] = newCoef[i+1] * (i+1);
+		}
+		newCoef[newCoef.length - 1] = 0;
+		return new Polynomial(newCoef);
 	}
 
 	/*
